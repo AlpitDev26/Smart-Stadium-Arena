@@ -84,7 +84,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         )}
 
         {/* Nav Items */}
-        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
+        <nav aria-label="Main Navigation" className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
           {SIDEBAR_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -94,8 +94,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 onClick={() => setMobileOpen(false)}
                 className={`sidebar-item ${isActive ? "active" : ""} ${collapsed ? "justify-center !px-3" : ""}`}
                 title={collapsed ? item.label : undefined}
+                aria-current={isActive ? "page" : undefined}
               >
-                <item.icon className="w-[18px] h-[18px] flex-shrink-0" />
+                <item.icon className="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true" />
                 {!collapsed && <span className="truncate">{item.label}</span>}
               </Link>
             );
@@ -104,15 +105,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Bottom */}
         <div className="p-2 border-t border-[var(--border)]">
-          <Link href="/dashboard/settings" className={`sidebar-item ${collapsed ? "justify-center !px-3" : ""}`}>
-            <Settings className="w-[18px] h-[18px]" />
+          <Link href="/dashboard/settings" aria-current={pathname === "/dashboard/settings" ? "page" : undefined} className={`sidebar-item ${collapsed ? "justify-center !px-3" : ""}`}>
+            <Settings className="w-[18px] h-[18px]" aria-hidden="true" />
             {!collapsed && <span>Settings</span>}
           </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className={`sidebar-item w-full ${collapsed ? "justify-center !px-3" : ""} hidden lg:flex`}
           >
-            <ChevronLeft className={`w-[18px] h-[18px] transition-transform ${collapsed ? "rotate-180" : ""}`} />
+            <ChevronLeft className={`w-[18px] h-[18px] transition-transform ${collapsed ? "rotate-180" : ""}`} aria-hidden="true" />
             {!collapsed && <span>Collapse</span>}
           </button>
         </div>
@@ -123,25 +125,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {/* Top Bar */}
         <header className="h-16 sticky top-0 z-30 bg-white/80 dark:bg-[#141927]/80 backdrop-blur-xl border-b border-[var(--border)] flex items-center justify-between px-4 md:px-6 gap-4">
           <div className="flex items-center gap-3">
-            <button onClick={() => setMobileOpen(true)} className="lg:hidden p-2 hover:bg-[var(--border)]/50 rounded-lg transition-colors">
-              <Menu className="w-5 h-5" />
+            <button onClick={() => setMobileOpen(true)} aria-label="Open sidebar menu" className="lg:hidden p-2 hover:bg-[var(--border)]/50 rounded-lg transition-colors">
+              <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
             <div className="hidden sm:flex items-center gap-2 bg-[var(--bg)] rounded-xl px-4 py-2 border border-[var(--border)] w-[320px]">
-              <Search className="w-4 h-4 text-[var(--text-secondary)]" />
-              <input type="text" placeholder="Search modules, commands, data..." className="bg-transparent text-sm outline-none w-full placeholder:text-[var(--text-secondary)]" />
-              <kbd className="text-[10px] text-[var(--text-secondary)] bg-white dark:bg-[var(--card)] px-1.5 py-0.5 rounded border border-[var(--border)] font-mono">⌘K</kbd>
+              <Search className="w-4 h-4 text-[var(--text-secondary)]" aria-hidden="true" />
+              <input type="text" placeholder="Search modules, commands, data..." aria-label="Search modules and commands" className="bg-transparent text-sm outline-none w-full placeholder:text-[var(--text-secondary)]" />
+              <kbd className="text-[10px] text-[var(--text-secondary)] bg-white dark:bg-[var(--card)] px-1.5 py-0.5 rounded border border-[var(--border)] font-mono" aria-hidden="true">⌘K</kbd>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={toggleDark} className="p-2.5 hover:bg-[var(--border)]/50 rounded-xl transition-colors">
-              {darkMode ? <Sun className="w-4.5 h-4.5" /> : <Moon className="w-4.5 h-4.5" />}
+            <button onClick={toggleDark} aria-label="Toggle theme" className="p-2.5 hover:bg-[var(--border)]/50 rounded-xl transition-colors">
+              {darkMode ? <Sun className="w-4.5 h-4.5" aria-hidden="true" /> : <Moon className="w-4.5 h-4.5" aria-hidden="true" />}
             </button>
-            <button className="p-2.5 hover:bg-[var(--border)]/50 rounded-xl transition-colors relative">
-              <Bell className="w-4.5 h-4.5" />
-              <span className="notification-badge">3</span>
+            <button aria-label="View notifications" className="p-2.5 hover:bg-[var(--border)]/50 rounded-xl transition-colors relative">
+              <Bell className="w-4.5 h-4.5" aria-hidden="true" />
+              <span className="notification-badge" aria-label="3 new notifications">3</span>
             </button>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0057FF] to-[#00C2FF] flex items-center justify-center ml-1">
-              <User className="w-4 h-4 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0057FF] to-[#00C2FF] flex items-center justify-center ml-1" aria-label="User Profile" role="img">
+              <User className="w-4 h-4 text-white" aria-hidden="true" />
             </div>
           </div>
         </header>

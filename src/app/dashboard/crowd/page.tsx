@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Users, AlertTriangle, TrendingUp, Brain, ChevronRight, Activity, Eye, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { crowdZones, crowdPrediction } from "@/lib/mock-data";
@@ -24,6 +25,11 @@ const hotspots = [
 ];
 
 export default function CrowdIntelligence() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const heatmapGrid = Array.from({ length: 64 }, (_, i) => ({
     id: i,
     density: Math.random() * 100,
@@ -76,22 +82,26 @@ export default function CrowdIntelligence() {
             <span className="ai-chip !text-[10px]"><Brain className="w-3 h-3" /> 94% accuracy</span>
           </div>
           <div className="h-[260px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={crowdPrediction}>
-                <defs>
-                  <linearGradient id="predGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00C2FF" stopOpacity={0.15} />
-                    <stop offset="95%" stopColor="#00C2FF" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="time" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} domain={[0, 100]} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12 }} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="actual" stroke="#0057FF" strokeWidth={2.5} dot={{ r: 4 }} name="Actual" connectNulls={false} />
-                <Line type="monotone" dataKey="predicted" stroke="#00C2FF" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Predicted" />
-              </LineChart>
-            </ResponsiveContainer>
+            {mounted ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={crowdPrediction}>
+                  <defs>
+                    <linearGradient id="predGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#00C2FF" stopOpacity={0.15} />
+                      <stop offset="95%" stopColor="#00C2FF" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="time" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} domain={[0, 100]} />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12 }} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="actual" stroke="#0057FF" strokeWidth={2.5} dot={{ r: 4 }} name="Actual" connectNulls={false} />
+                  <Line type="monotone" dataKey="predicted" stroke="#00C2FF" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Predicted" />
+                </LineChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-xs text-[var(--text-secondary)]">Loading crowd predictions...</div>
+            )}
           </div>
         </motion.div>
 
@@ -152,18 +162,22 @@ export default function CrowdIntelligence() {
             <span className="text-xs text-[var(--text-secondary)]">Wait time (minutes)</span>
           </div>
           <div className="h-[280px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={queueData} layout="vertical">
-                <XAxis type="number" tick={{ fontSize: 10, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
-                <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} width={90} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12 }} />
-                <Bar dataKey="wait" radius={[0, 6, 6, 0]} barSize={18}>
-                  {queueData.map((entry, index) => (
-                    <Cell key={index} fill={entry.wait > 10 ? "#FF4D4F" : entry.wait > 6 ? "#F5A623" : "#16C784"} fillOpacity={0.75} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            {mounted ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={queueData} layout="vertical">
+                  <XAxis type="number" tick={{ fontSize: 10, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
+                  <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} width={90} />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12 }} />
+                  <Bar dataKey="wait" radius={[0, 6, 6, 0]} barSize={18}>
+                    {queueData.map((entry, index) => (
+                      <Cell key={index} fill={entry.wait > 10 ? "#FF4D4F" : entry.wait > 6 ? "#F5A623" : "#16C784"} fillOpacity={0.75} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-xs text-[var(--text-secondary)]">Loading queue wait times...</div>
+            )}
           </div>
         </motion.div>
       </div>

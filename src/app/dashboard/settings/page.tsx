@@ -6,9 +6,15 @@ import { useState } from "react";
 
 const fadeUp = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } };
 
-function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
+function Toggle({ checked, onChange, label }: { checked: boolean; onChange: () => void; label: string }) {
   return (
-    <button onClick={onChange} className={`w-11 h-6 rounded-full transition-colors relative ${checked ? "bg-[#0057FF]" : "bg-[var(--border)]"}`}>
+    <button 
+      role="switch" 
+      aria-checked={checked} 
+      aria-label={label}
+      onClick={onChange} 
+      className={`w-11 h-6 rounded-full transition-colors relative ${checked ? "bg-[#0057FF]" : "bg-[var(--border)]"}`}
+    >
       <div className={`w-5 h-5 rounded-full bg-white shadow-md absolute top-0.5 transition-transform ${checked ? "translate-x-[22px]" : "translate-x-0.5"}`} />
     </button>
   );
@@ -40,12 +46,12 @@ export default function SettingsPage() {
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)] block mb-1.5">Full Name</label>
-            <input defaultValue="Stadium Operator" className="w-full bg-[var(--bg)] rounded-xl px-4 py-2.5 text-sm border border-[var(--border)] outline-none focus:border-[#0057FF]/30" />
+            <label htmlFor="fullName" className="text-xs font-medium text-[var(--text-secondary)] block mb-1.5">Full Name</label>
+            <input id="fullName" defaultValue="Stadium Operator" className="w-full bg-[var(--bg)] rounded-xl px-4 py-2.5 text-sm border border-[var(--border)] outline-none focus:border-[#0057FF]/30" />
           </div>
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)] block mb-1.5">Email</label>
-            <input defaultValue="admin@stadiumiq.ai" className="w-full bg-[var(--bg)] rounded-xl px-4 py-2.5 text-sm border border-[var(--border)] outline-none focus:border-[#0057FF]/30" />
+            <label htmlFor="email" className="text-xs font-medium text-[var(--text-secondary)] block mb-1.5">Email</label>
+            <input id="email" defaultValue="admin@stadiumiq.ai" className="w-full bg-[var(--bg)] rounded-xl px-4 py-2.5 text-sm border border-[var(--border)] outline-none focus:border-[#0057FF]/30" />
           </div>
         </div>
       </motion.div>
@@ -65,7 +71,7 @@ export default function SettingsPage() {
                 <div className="text-sm font-medium">{item.label}</div>
                 <div className="text-xs text-[var(--text-secondary)]">{item.desc}</div>
               </div>
-              <Toggle checked={item.checked} onChange={item.onChange} />
+              <Toggle checked={item.checked} onChange={item.onChange} label={item.label} />
             </div>
           ))}
         </div>

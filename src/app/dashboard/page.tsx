@@ -99,8 +99,10 @@ function RecommendationCard({ rec, i }: { rec: typeof aiRecommendations[0]; i: n
 export default function CommandCenter() {
   const [liveOccupancy, setLiveOccupancy] = useState(stadiumStats.occupancyRate);
   const [time, setTime] = useState("");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const t = setInterval(() => {
       setLiveOccupancy(prev => {
         const change = (Math.random() - 0.5) * 0.4;
@@ -120,7 +122,7 @@ export default function CommandCenter() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-2xl font-extrabold tracking-tight">AI Command Center</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight font-sans">AI Command Center</h1>
             <span className="live-indicator">LIVE</span>
           </div>
           <p className="text-sm text-[var(--text-secondary)]">
@@ -129,13 +131,13 @@ export default function CommandCenter() {
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[var(--card)] border border-[var(--border)] text-sm">
-            <Cloud className="w-4 h-4 text-[#00C2FF]" />
+            <Cloud className="w-4 h-4 text-[#00C2FF]" aria-hidden="true" />
             <span className="font-medium">{stadiumStats.weatherCondition}</span>
             <span className="text-[var(--text-secondary)]">|</span>
-            <Thermometer className="w-4 h-4 text-[#F5A623]" />
+            <Thermometer className="w-4 h-4 text-[#F5A623]" aria-hidden="true" />
             <span className="font-medium">{stadiumStats.temperature}°C</span>
             <span className="text-[var(--text-secondary)]">|</span>
-            <Droplets className="w-4 h-4 text-[#0057FF]" />
+            <Droplets className="w-4 h-4 text-[#0057FF]" aria-hidden="true" />
             <span className="font-medium">{stadiumStats.humidity}%</span>
           </div>
         </div>
@@ -145,12 +147,12 @@ export default function CommandCenter() {
       <motion.div {...fadeUp} className="premium-card p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-[#009739] flex items-center justify-center text-white text-xs font-bold">BRA</div>
+            <div className="w-10 h-10 rounded-full bg-[#009739] flex items-center justify-center text-white text-xs font-bold" aria-label="Brazil Team Logo" role="img">BRA</div>
             <div className="text-center">
               <div className="text-2xl font-extrabold tracking-tight">{stadiumStats.homeScore} — {stadiumStats.awayScore}</div>
               <div className="text-xs text-[var(--text-secondary)] font-medium">{stadiumStats.matchPhase}</div>
             </div>
-            <div className="w-10 h-10 rounded-full bg-[#000000] flex items-center justify-center text-white text-xs font-bold">GER</div>
+            <div className="w-10 h-10 rounded-full bg-[#000000] flex items-center justify-center text-white text-xs font-bold" aria-label="Germany Team Logo" role="img">GER</div>
           </div>
           <div className="hidden md:flex items-center gap-6 text-sm">
             <div className="text-center">
@@ -196,20 +198,24 @@ export default function CommandCenter() {
             </div>
           </div>
           <div className="h-[240px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={occupancyTimeline}>
-                <defs>
-                  <linearGradient id="occGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0057FF" stopOpacity={0.15} />
-                    <stop offset="95%" stopColor="#0057FF" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="time" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} domain={[0, 100]} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12, boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }} />
-                <Area type="monotone" dataKey="value" stroke="#0057FF" strokeWidth={2.5} fill="url(#occGrad)" dot={false} />
-              </AreaChart>
-            </ResponsiveContainer>
+            {mounted ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={occupancyTimeline}>
+                  <defs>
+                    <linearGradient id="occGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#0057FF" stopOpacity={0.15} />
+                      <stop offset="95%" stopColor="#0057FF" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="time" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} domain={[0, 100]} />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12, boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }} />
+                  <Area type="monotone" dataKey="value" stroke="#0057FF" strokeWidth={2.5} fill="url(#occGrad)" dot={false} />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-xs text-[var(--text-secondary)]">Loading timeline chart...</div>
+            )}
           </div>
         </motion.div>
 
@@ -260,18 +266,22 @@ export default function CommandCenter() {
             <Eye className="w-4 h-4 text-[var(--text-secondary)]" />
           </div>
           <div className="h-[280px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={heatmapData} layout="vertical" barCategoryGap="20%">
-                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
-                <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} width={55} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12 }} />
-                <Bar dataKey="value" radius={[0, 6, 6, 0]} barSize={16}>
-                  {heatmapData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.value > 90 ? "#FF4D4F" : entry.value > 80 ? "#F5A623" : entry.value > 65 ? "#0057FF" : "#16C784"} fillOpacity={0.8} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            {mounted ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={heatmapData} layout="vertical" barCategoryGap="20%">
+                  <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
+                  <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} width={55} />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12 }} />
+                  <Bar dataKey="value" radius={[0, 6, 6, 0]} barSize={16}>
+                    {heatmapData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.value > 90 ? "#FF4D4F" : entry.value > 80 ? "#F5A623" : entry.value > 65 ? "#0057FF" : "#16C784"} fillOpacity={0.8} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-xs text-[var(--text-secondary)]">Loading zone heatmap...</div>
+            )}
           </div>
           <div className="flex items-center justify-center gap-4 mt-3 text-[10px] text-[var(--text-secondary)]">
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#16C784]" /> Normal</span>
