@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏟️ StadiumIQ AI
 
-## Getting Started
+### *The Intelligent Operating System for Smart Stadiums*
 
-First, run the development server:
+StadiumIQ AI is a production-grade, AI-native platform designed for the **FIFA World Cup 2026**. Built to support stadiums with 80,000+ capacity, this operating system moves beyond static dashboard indicators to act as a proactive, generative AI-driven Venue Operations Manager.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📸 Platform Previews
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Landing Page (Hero & Live Preview Widget)
+![StadiumIQ AI Landing Page](/public/images/landing_page.png)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. AI Command Center (Live HUD & Real-time Metrics)
+![AI Command Center Dashboard](/public/images/dashboard_top.png)
 
-## Learn More
+### 3. AI Predictive Engine & Recommendations
+![AI Recommendations and Queue Management](/public/images/dashboard_recommendations.png)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Key Architectural & Design Philosophies
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+StadiumIQ AI incorporates design standards inspired by world-class software suites:
+*   **Apple-Grade Simplicity:** Clean white backgrounds, high-contrast layouts, structural focus, and intuitive spacing.
+*   **Google Material 3:** Dynamic color palettes, uniform component tokens, shadows, and status cues.
+*   **Linear-Inspired Motion:** Fluid layout entries, smooth page transitions, and micro-interactions powered by Framer Motion.
+*   **Vercel & Stripe Aesthetics:** Minimal borders, premium typography (Inter & JetBrains Mono), and dense yet clean analytics layouts.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🧠 Core Modules
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+StadiumIQ AI consists of **12 primary operating modules**:
+
+1.  **AI Command Center:** A live, central intelligence dashboard showing current match state, live occupancy gauge, historical timeline, active alerts, and immediate AI recommendation cards.
+2.  **AI Fan Assistant:** A conversational multilingual GPT-style assistant capable of handling queries regarding seat locations, gates, restrooms, concession times, and emergency help.
+3.  **Smart Navigation:** Interactive stadium maps with specialized wheelchair-accessible routes, family paths, and emergency evacuation planning.
+4.  **Crowd Intelligence:** Real-time crowd density tracking, density grid heatmaps, queue forecast modeling, and prediction curves.
+5.  **Transportation Intelligence:** Multi-modal transport tracking (Metro, Bus, Taxi, Rideshare) paired with real-time parking lot occupancy status and congestion routing.
+6.  **Accessibility AI:** WCAG AAA-compliant interface features containing screen-readers, contrast settings, and helper utilities.
+7.  **Volunteer Operations:** Task scheduler, shift coordination, and leaderboard highlighting outstanding volunteers.
+8.  **Medical AI:** Emergency situation tracking, AED location mappings, ambulance coordination, and nearest hospital telemetry.
+9.  **Security AI:** Incident feed, camera status grid, threat assessment levels, and automatic situation summaries.
+10. **Sustainability Intelligence:** Energy usage optimization, water telemetry, solar contribution tracking, waste recycling indices, and a computed Green Score.
+11. **Tournament Operations:** Match day timeline sequence tracker, venue broadcast status, and key facility telemetry.
+12. **Executive AI Dashboard:** A high-level generative AI summary narrative detailing key stadium priorities, risks, and performance indices.
+
+---
+
+## 🛠️ Technology Stack
+
+| Domain | Technologies Used |
+| :--- | :--- |
+| **Frontend Framework** | Next.js 15 (App Router), React 19, TypeScript |
+| **Styling & Theme** | Tailwind CSS (v4 structure), Custom Design Tokens, CSS Variables |
+| **Animations** | Framer Motion, CSS Keyframes |
+| **Data Visualization** | Recharts (Area, Bar, Line, Radar, Gauge, Pie) |
+| **Icons** | Lucide React |
+
+---
+
+## 🏁 Getting Started
+
+### Prerequisites
+
+*   Node.js (v18.x or later)
+*   npm (v10.x or later)
+
+### Installation
+
+1. Clone the repository and navigate to the project directory:
+   ```bash
+   cd stadium-iq
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your web browser.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
