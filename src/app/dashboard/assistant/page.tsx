@@ -38,13 +38,27 @@ export default function AIAssistant() {
     setInput("");
     setIsTyping(true);
 
-    setTimeout(() => {
-      const key = Object.keys(AI_RESPONSES).find(k => text.toLowerCase().includes(k));
-      const response = key ? AI_RESPONSES[key] : `I understand you're asking about "${text}". Let me help!\n\nI can assist with:\n→ Navigation & wayfinding\n→ Food & merchandise\n→ Tickets & seating\n→ Medical & emergency\n→ Match information\n→ Transportation\n\nCould you tell me more about what you need?`;
-      const aiMsg = { id: Date.now() + 1, role: "assistant" as const, content: response, timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) };
-      setMessages(prev => [...prev, aiMsg]);
-      setIsTyping(false);
-    }, 1500);
+    const fetchResponse = async () => {
+      try {
+        const res = await fetch("/api/assistant", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, language })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          const aiMsg = { id: Date.now() + 1, role: "assistant" as const, content: json.message, timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) };
+          setMessages(prev => [...prev, aiMsg]);
+        }
+      } catch (err) {
+        console.error("AI assistant fetch failed", err);
+      } finally {
+        setIsTyping(false);
+      }
+    };
+    
+    // Simulate natural AI thinking delay
+    setTimeout(fetchResponse, 1000);
   };
 
   return (

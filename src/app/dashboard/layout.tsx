@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { stadiumStats } from "@/lib/mock-data";
 import {
   Zap, Monitor, Brain, MapPin, Users, Truck, Accessibility,
   Radio, Heart, Shield, Leaf, BarChart3, Sparkles, Settings,
@@ -75,11 +76,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <span className="live-indicator !text-[9px] !py-0.5 !px-1.5">LIVE</span>
             </div>
             <div className="flex items-center justify-between mt-2">
-              <span className="text-sm font-bold">BRA</span>
-              <span className="text-lg font-extrabold gradient-text">2 — 1</span>
-              <span className="text-sm font-bold">GER</span>
+              <span className="text-sm font-bold">{stadiumStats.homeTeam}</span>
+              <span className="text-lg font-extrabold gradient-text">{stadiumStats.homeScore} — {stadiumStats.awayScore}</span>
+              <span className="text-sm font-bold">{stadiumStats.awayTeam}</span>
             </div>
-            <div className="text-center text-[10px] text-[var(--text-secondary)] mt-1">2nd Half — 67&apos;</div>
+            <div className="text-center text-[10px] text-[var(--text-secondary)] mt-1">{stadiumStats.matchPhase}</div>
           </div>
         )}
 

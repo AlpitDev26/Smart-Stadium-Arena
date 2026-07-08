@@ -4,29 +4,30 @@
 // ═══════════════════════════════════════════════════════
 
 export const stadiumStats = {
-  totalCapacity: 80000,
-  currentOccupancy: 67432,
-  occupancyRate: 84.3,
-  activeGates: 24,
+  stadiumName: "MetLife Stadium, New York/New Jersey" as string,
+  totalCapacity: 82500,
+  currentOccupancy: 78432,
+  occupancyRate: 95.1,
+  activeGates: 26,
   totalGates: 28,
-  activeVolunteers: 342,
-  totalVolunteers: 400,
-  activeSecurity: 156,
-  medicalStaff: 48,
-  avgWaitTime: 4.2,
-  ticketsSold: 78500,
-  fanSatisfaction: 94.2,
-  activeIncidents: 3,
-  resolvedIncidents: 47,
-  temperature: 28,
-  humidity: 65,
-  weatherCondition: "Partly Cloudy" as string,
-  matchPhase: "2nd Half — 67'" as string,
-  homeTeam: "Brazil",
+  activeVolunteers: 450,
+  totalVolunteers: 500,
+  activeSecurity: 280,
+  medicalStaff: 64,
+  avgWaitTime: 3.8,
+  ticketsSold: 81900,
+  fanSatisfaction: 96.4,
+  activeIncidents: 2,
+  resolvedIncidents: 84,
+  temperature: 24,
+  humidity: 58,
+  weatherCondition: "Clear Sky" as string,
+  matchPhase: "2nd Half — 74'" as string,
+  homeTeam: "USA",
   awayTeam: "Germany",
   homeScore: 2,
   awayScore: 1,
-  nextMatch: "Argentina vs France — 20:00",
+  nextMatch: "Mexico vs Argentina — Tomorrow 19:00",
 };
 
 export const crowdZones = [
@@ -48,62 +49,62 @@ export const aiRecommendations = [
   {
     id: 1,
     type: "critical" as const,
-    title: "East Stand Lower at 96% capacity",
-    description: "AI predicts congestion escalation in 8 minutes. Recommend redirecting Gate E3 flow to South Stand entries.",
+    title: "FIFA Gate E3 Surge - MetLife East Concourse",
+    description: "AI predicts crowd flow congestion exceeding safety thresholds in 8 minutes. Redirecting entry gates flow to South Concourse per FIFA Safety Directive Sec-2A.",
     action: "Redirect Gate Flow",
     module: "Crowd Intelligence",
     timestamp: "2 min ago",
-    confidence: 97,
+    confidence: 98,
   },
   {
     id: 2,
     type: "warning" as const,
-    title: "North Concourse queue buildup",
-    description: "Food court queue wait time exceeding 12 minutes. Suggest opening auxiliary service point NC-4.",
+    title: "Concession Queue Peak at Food Court N",
+    description: "Wait time reached 14 minutes. Suggest opening auxiliary volunteer service point VC-6 to handle spectator surge before half-time.",
     action: "Open Service Point",
     module: "Operations",
     timestamp: "4 min ago",
-    confidence: 92,
+    confidence: 94,
   },
   {
     id: 3,
     type: "info" as const,
-    title: "Parking Lot B approaching capacity",
-    description: "Lot B at 91% capacity. AI recommends redirecting incoming traffic to Lot D via alternate Route 7.",
-    action: "Redirect Traffic",
+    title: "NJ Transit Post-Match Train Sync",
+    description: "Match phase at 74'. Synchronizing shuttle dispatch intervals with NJ Transit rail departures to clear regional congestion.",
+    action: "Sync Transit Schedule",
     module: "Transportation",
     timestamp: "5 min ago",
-    confidence: 89,
+    confidence: 91,
   },
   {
     id: 4,
     type: "success" as const,
-    title: "Energy consumption optimized",
-    description: "AI reduced HVAC load by 18% in unoccupied zones. Projected savings: $2,400 for this match.",
+    title: "FIFA Green Goals HVAC Target Met",
+    description: "AI carbon-neutral HVAC power reduction active in VIP boxes. Saved 420 kWh this period, supporting the FIFA 2026 Carbon-Neutral pledge.",
     action: "View Report",
     module: "Sustainability",
     timestamp: "8 min ago",
-    confidence: 95,
+    confidence: 96,
   },
   {
     id: 5,
     type: "warning" as const,
-    title: "Medical team reposition needed",
-    description: "High crowd density in East Stand requires medical team proximity increase. Suggest relocating Unit M3.",
+    title: "Reposition Medical Response Team M3",
+    description: "Increased seating density in Sector E1 requires medical unit placement adjustments per FIFA Matchday Medical Regulations.",
     action: "Reposition Team",
     module: "Medical AI",
     timestamp: "6 min ago",
-    confidence: 88,
+    confidence: 90,
   },
   {
     id: 6,
     type: "info" as const,
-    title: "Weather change incoming",
-    description: "Rain expected in 45 minutes. Recommend pre-activating roof closure sequence and umbrella distribution.",
+    title: "FIFA 2026 Weather Watch stand-by",
+    description: "Light precipitation forecast in 35 minutes. Pre-activating MetLife roof closure sequence and informing volunteer marshals.",
     action: "Activate Protocol",
     module: "Command Center",
     timestamp: "10 min ago",
-    confidence: 94,
+    confidence: 95,
   },
 ];
 
@@ -218,30 +219,30 @@ export const chatMessages = [
 ];
 
 export const executiveSummary = {
-  overallStatus: "Operational — Elevated Monitoring",
-  riskLevel: "Moderate",
+  overallStatus: "Operational — FIFA 2026 Matchday Mode",
+  riskLevel: "Low to Moderate",
   topPriorities: [
-    { title: "East Stand capacity management", severity: "high", details: "Zone E1 at 96% — active redistribution needed" },
-    { title: "Weather preparation protocol", severity: "medium", details: "Rain forecast in 45 min — roof closure sequence ready" },
-    { title: "Post-match exit strategy", severity: "medium", details: "72% congestion predicted — multi-route activation recommended" },
+    { title: "MetLife East Stand Lower flow", severity: "high", details: "Concourse E at 95.1% — active entry gates redistribution active" },
+    { title: "Precipitation protocol readiness", severity: "low", details: "Weather watch active — roof sequence ready for standby" },
+    { title: "NJ Transit Post-Match Coordination", severity: "medium", details: "Shuttle dispatch synchronized to clear regional rail lines" },
   ],
   kpis: [
-    { label: "Fan Satisfaction", value: 94.2, unit: "%", trend: "+2.1%", status: "success" },
+    { label: "Fan Satisfaction", value: 96.4, unit: "%", trend: "+2.1%", status: "success" },
     { label: "Avg Response Time", value: 2.4, unit: "min", trend: "-0.8min", status: "success" },
-    { label: "Incident Resolution", value: 94, unit: "%", trend: "+5%", status: "success" },
-    { label: "Energy Efficiency", value: 87, unit: "%", trend: "+18%", status: "success" },
-    { label: "Crowd Safety Score", value: 91, unit: "/100", trend: "-3", status: "warning" },
-    { label: "Transportation Index", value: 78, unit: "/100", trend: "-8", status: "warning" },
+    { label: "Incident Resolution", value: 97.2, unit: "%", trend: "+5.1%", status: "success" },
+    { label: "Energy Efficiency", value: 89.2, unit: "%", trend: "+18.4%", status: "success" },
+    { label: "Crowd Safety Score", value: 94, unit: "/100", trend: "-1", status: "success" },
+    { label: "Transit Efficiency", value: 84, unit: "/100", trend: "+6", status: "success" },
   ],
-  aiNarrative: `Current stadium operations are running at elevated monitoring level due to East Stand Lower section approaching maximum capacity at 96%. The AI system has proactively initiated crowd redistribution protocols, redirecting approximately 400 fans through alternative entry points.
-
-Weather intelligence indicates incoming precipitation in approximately 45 minutes. The automated roof closure sequence is on standby, and umbrella distribution units have been pre-positioned at all major concourse intersections.
-
-Fan satisfaction metrics remain excellent at 94.2%, up 2.1 percentage points from the previous match. The AI-powered queue optimization has reduced average food court wait times by 34% compared to the tournament average.
-
-Sustainability performance is outstanding with a Green Score of 87/100, driven by AI-optimized HVAC management that reduced energy consumption by 18% in unoccupied zones.
-
-Post-match exit planning is the next critical phase. AI traffic models predict a 72% congestion index for the primary route. Multi-modal transportation coordination has been initiated with metro, bus, and ride-sharing services to ensure smooth crowd dispersal.`,
+  aiNarrative: `Current stadium operations are in active FIFA World Cup 2026 Matchday mode at MetLife Stadium, NY/NJ. Occupancy has reached 95.1% of the 82,500 capacity. The AI system has proactively initiated crowd redistribution protocols, redirecting approximately 420 fans from East Stand entry turnstiles to South Concourse Gates to prevent congestion bottlenecks.
+  
+  Weather intelligence registers clear skies but maintains a stand-by protocol for light regional precipitation. Umbrella distribution volunteer groups and indoor zone HVAC optimizations have been successfully deployed.
+  
+  Fan satisfaction is leading at 96.4%, driven by AI-optimized food court line dispatching, which has successfully reduced wait times below 4 minutes.
+  
+  Sustainability systems show high efficiency under the FIFA Green Goal directive: HVAC units in unoccupied media centers and lounges are operating in low-consumption eco-mode, representing an estimated carbon emission reduction of 22% for this event.
+  
+  Post-match exit planning is coordinated with the New Jersey Department of Transportation. Automated transit telemetry is synchronizing shuttle bus loops with incoming NJ Transit train arrivals to clear the stadium plaza within 35 minutes after full-time.`,
 };
 
 export const occupancyTimeline = [

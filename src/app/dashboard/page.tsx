@@ -103,12 +103,19 @@ export default function CommandCenter() {
 
   useEffect(() => {
     setMounted(true);
-    const t = setInterval(() => {
-      setLiveOccupancy(prev => {
-        const change = (Math.random() - 0.5) * 0.4;
-        return Math.min(100, Math.max(0, +(prev + change).toFixed(1)));
-      });
-    }, 3000);
+    const fetchTelemetry = async () => {
+      try {
+        const res = await fetch("/api/telemetry");
+        const json = await res.json();
+        if (json.status === "success") {
+          setLiveOccupancy(json.data.occupancyRate);
+        }
+      } catch (err) {
+        console.error("Telemetry fetch failed", err);
+      }
+    };
+    fetchTelemetry();
+    const t = setInterval(fetchTelemetry, 3000);
     const ct = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);
     setTime(new Date().toLocaleTimeString());
     return () => { clearInterval(t); clearInterval(ct); };
