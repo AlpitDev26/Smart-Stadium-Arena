@@ -145,12 +145,12 @@ export default function AIAssistant() {
         {/* Input */}
         <div className="p-4 border-t border-[var(--border)]">
           <form onSubmit={e => { e.preventDefault(); sendMessage(input); }} className="flex items-center gap-3">
-            <button type="button" className="p-2.5 rounded-xl hover:bg-[var(--bg)] transition-colors">
+            <button type="button" aria-label="Voice input" className="p-2.5 rounded-xl hover:bg-[var(--bg)] transition-colors">
               <Mic className="w-4.5 h-4.5 text-[var(--text-secondary)]" />
             </button>
             <input value={input} onChange={e => setInput(e.target.value)} placeholder={`Ask anything in ${language}...`}
               className="flex-1 bg-[var(--bg)] rounded-xl px-4 py-3 text-sm outline-none border border-[var(--border)] focus:border-[#0057FF]/30 transition-colors" />
-            <button type="submit" disabled={!input.trim()}
+            <button type="submit" disabled={!input.trim()} aria-label="Send message"
               className="p-3 rounded-xl bg-gradient-to-br from-[#0057FF] to-[#0046CC] text-white disabled:opacity-40 transition-all hover:shadow-lg hover:shadow-[#0057FF]/20">
               <Send className="w-4 h-4" />
             </button>

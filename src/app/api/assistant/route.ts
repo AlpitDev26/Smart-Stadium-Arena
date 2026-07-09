@@ -7,6 +7,10 @@ const AI_RESPONSES: Record<string, string> = {
   "medical help": "🚨 **Medical assistance is being notified.**\n\n📍 Your nearest medical station: **Station M2** (60m away)\n⏱️ Estimated response time: **2 minutes**\n📞 Emergency hotline: **+1-800-STADIUM**\n\n**While waiting:**\n→ Stay calm and seated\n→ A volunteer will reach you shortly\n→ AED location: 30m (Concourse N, Pillar 4)\n\nIs this an emergency or non-urgent request?",
 };
 
+function sanitize(str: string): string {
+  return str.replace(/</g, "&lt;").replace(/>/g, "&gt;").trim();
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -16,16 +20,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ status: "error", message: "Message query is required" }, { status: 400 });
     }
 
-    const cleanedMsg = message.toLowerCase().trim();
+    const sanitizedMsg = sanitize(message);
+    const sanitizedLang = sanitize(language);
+    const cleanedMsg = sanitizedMsg.toLowerCase().trim();
     const matchedKey = Object.keys(AI_RESPONSES).find(key => cleanedMsg.includes(key));
     
     let reply = matchedKey 
       ? AI_RESPONSES[matchedKey]
-      : `I understand you are asking about "${message}" in ${language}.\n\nAs the StadiumIQ AI Agent, I can support you with:\n→ Interactive navigation guides\n→ Accessibility paths & updates\n→ Fan concession queues\n→ Security notifications & reports\n\nCould you clarify with more details?`;
+      : `I understand you are asking about "${sanitizedMsg}" in ${sanitizedLang}.\n\nAs the StadiumIQ AI Agent, I can support you with:\n→ Interactive navigation guides\n→ Accessibility paths & updates\n→ Fan concession queues\n→ Security notifications & reports\n\nCould you clarify with more details?`;
 
     // Simple localization prefix simulation
-    if (language !== "English") {
-      reply = `[Translated to ${language}] ${reply}`;
+    if (sanitizedLang !== "English") {
+      reply = `[Translated to ${sanitizedLang}] ${reply}`;
     }
 
     return NextResponse.json({

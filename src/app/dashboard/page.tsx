@@ -154,12 +154,12 @@ export default function CommandCenter() {
       <motion.div {...fadeUp} className="premium-card p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-[#009739] flex items-center justify-center text-white text-xs font-bold" aria-label="Brazil Team Logo" role="img">BRA</div>
+            <div className="w-10 h-10 rounded-full bg-[#0057FF] flex items-center justify-center text-white text-xs font-bold" aria-label={`${stadiumStats.homeTeam} Team Logo`} role="img">{stadiumStats.homeTeam.slice(0,3).toUpperCase()}</div>
             <div className="text-center">
               <div className="text-2xl font-extrabold tracking-tight">{stadiumStats.homeScore} — {stadiumStats.awayScore}</div>
               <div className="text-xs text-[var(--text-secondary)] font-medium">{stadiumStats.matchPhase}</div>
             </div>
-            <div className="w-10 h-10 rounded-full bg-[#000000] flex items-center justify-center text-white text-xs font-bold" aria-label="Germany Team Logo" role="img">GER</div>
+            <div className="w-10 h-10 rounded-full bg-[#D2143A] flex items-center justify-center text-white text-xs font-bold" aria-label={`${stadiumStats.awayTeam} Team Logo`} role="img">{stadiumStats.awayTeam.slice(0,3).toUpperCase()}</div>
           </div>
           <div className="hidden md:flex items-center gap-6 text-sm">
             <div className="text-center">

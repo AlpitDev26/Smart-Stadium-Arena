@@ -12,6 +12,10 @@ export async function GET() {
   });
 }
 
+function sanitize(str: string): string {
+  return str.replace(/</g, "&lt;").replace(/>/g, "&gt;").trim();
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -22,11 +26,11 @@ export async function POST(request: Request) {
     }
 
     const newIncident = {
-      id: `INC-${Date.now().toString().slice(-4)}`,
-      type,
-      location,
-      severity,
-      description,
+      id: Date.now(),
+      type: sanitize(type),
+      location: sanitize(location),
+      severity: sanitize(severity),
+      description: sanitize(description),
       status: "active",
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
     };
